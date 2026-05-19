@@ -1,0 +1,50 @@
+# 빌드 결과물
+build/
+.gradle/
+*.jar
+*.war
+*.ear
+
+# IDE 설정
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# 문서
+*.md
+!README.md
+HELP.md
+
+# 예제 및 테스트 데이터
+example/
+example2/
+
+# 로그
+*.log
+logs/
+
+# OS 파일
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 환경 설정
+.env
+.env.local
+.env.*.local
+
+# 기타
+.plan.md
+plan.mdc
+.cursor/
+
+**.example

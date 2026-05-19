@@ -1,0 +1,194 @@
+package meetings.bookmark.repository.models;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
+
+/**
+ * 북마크 엔티티 클래스 / Bookmark entity class.
+ * 
+ * <p>
+ * 맥락: 데이터베이스의 {@code bookmark} 테이블과 매핑되는 엔티티로, 영속성 계층에서 사용됩니다.
+ *
+ * <p>
+ * 책임:
+ * <ul>
+ *   <li>데이터베이스 스키마를 Java 클래스로 표현</li>
+ *   <li>데이터베이스 레코드와 Java 객체 간의 변환</li>
+ *   <li>데이터 구조 및 제약 사항 정의</li>
+ * </ul>
+ *
+ * <p>
+ * 데이터 흐름: Database -> Bookmark Entity -> BookmarkDto (Service Layer)
+ *
+ * <p>
+ * 부작용: JPA에 의해 데이터베이스 상태와 동기화됨
+ * 
+ * <p>
+ * This class is an entity mapped to the {@code bookmark} table in the database.
+ * An entity is a Java object representing a single row (record) in the
+ * database.
+ * 
+ * <p>
+ * Database mapping:
+ * <ul>
+ * <li>Table name: {@code bookmark}</li>
+ * <li>Constraint: The {@code (user_id, product_id)} combination must be unique
+ * (prevents duplicate bookmarks)</li>
+ * </ul>
+ * 
+ * <p>
+ * Entity responsibilities:
+ * <ul>
+ * <li>Represents database schema as Java classes</li>
+ * <li>Converts between database records and Java objects</li>
+ * <li>Defines data structure and constraints</li>
+ * </ul>
+ * 
+ * <p>
+ * The {@code @Entity} annotation indicates that this class is a JPA entity.
+ * JPA (Java Persistence API) automatically handles mapping between Java objects
+ * and the database.
+ * 
+ * <p>
+ * The {@code @EntityListeners(AuditingEntityListener.class)} annotation
+ * automatically manages the entity's creation time. When the entity is saved,
+ * the {@code createdAt} field
+ * is automatically set to the current time.
+ */
+@Data
+@Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@EntityListeners(AuditingEntityListener.class)
+@Table(uniqueConstraints = { @UniqueConstraint(columnNames = { "user_id", "product_id" }) })
+public class Bookmark {
+
+    /**
+     * Unique identifier of the bookmark.
+     * 
+     * <p>
+     * Database mapping:
+     * <ul>
+     * <li>Column name: {@code id}</li>
+     * <li>Type: {@code BIGINT}</li>
+     * <li>Constraints: PRIMARY KEY, AUTO_INCREMENT</li>
+     * </ul>
+     * 
+     * <p>
+     * The {@code @GeneratedValue(strategy = GenerationType.IDENTITY)} annotation
+     * enables the database to automatically generate ID values.
+     * When saving a new bookmark, the ID is automatically assigned without needing
+     * to specify it.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+
+    /**
+     * ID of the user who registered the bookmark.
+     * 
+     * <p>
+     * Database mapping:
+     * <ul>
+     * <li>Column name: {@code user_id}</li>
+     * <li>Type: {@code BIGINT}</li>
+     * <li>Constraints: NOT NULL</li>
+     * </ul>
+     * 
+     * <p>
+     * This field indicates which user registered the bookmark.
+     */
+    @Column(name = "user_id")
+    private Long userId;
+
+    /**
+     * ID of the product that was bookmarked.
+     * 
+     * <p>
+     * Database mapping:
+     * <ul>
+     * <li>Column name: {@code product_id}</li>
+     * <li>Type: {@code BIGINT}</li>
+     * <li>Constraints: NOT NULL</li>
+     * </ul>
+     * 
+     * <p>
+     * This field indicates which product was bookmarked.
+     * 
+     * <p>
+     * Constraints:
+     * <ul>
+     * <li>The same user cannot bookmark the same product twice</li>
+     * <li>This is ensured by a table-level unique constraint</li>
+     * </ul>
+     */
+    @Column(name = "product_id")
+    private Long productId;
+
+    /**
+     * Time when the bookmark was created.
+     * 
+     * <p>
+     * Database mapping:
+     * <ul>
+     * <li>Column name: {@code created_at}</li>
+     * <li>Type: {@code DATETIME(6)}</li>
+     * <li>Constraints: NOT NULL</li>
+     * </ul>
+     * 
+     * <p>
+     * The {@code @CreatedDate} annotation automatically sets the current time
+     * when the entity is first saved. Developers do not need to set the value
+     * manually.
+     * 
+     * <p>
+     * This feature works together with
+     * {@code @EntityListeners(AuditingEntityListener.class)}.
+     */
+    @CreatedDate
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    /**
+     * Static factory method that creates a new bookmark object.
+     * 
+     * <p>
+     * This method uses the builder pattern to create a bookmark object.
+     * The builder pattern improves readability when creating objects with multiple
+     * fields.
+     * 
+     * <p>
+     * Usage example:
+     * 
+     * <pre>{@code
+     * Bookmark bookmark = Bookmark.create(123L, 456L);
+     * }</pre>
+     * 
+     * <p>
+     * Notes:
+     * <ul>
+     * <li>{@code id} and {@code createdAt} are automatically set, so they should
+     * not be specified</li>
+     * <li>{@code id} is automatically generated by the database</li>
+     * <li>{@code createdAt} is automatically set when the entity is saved</li>
+     * </ul>
+     * 
+     * @param userId    ID of the user registering the bookmark (must not be null)
+     * @param productId ID of the product to bookmark (must not be null)
+     * @return Created bookmark object (id and createdAt are not yet set)
+     */
+    public static Bookmark create(Long userId, Long productId) {
+        return Bookmark.builder()
+                .userId(userId)
+                .productId(productId)
+                .build();
+    }
+}

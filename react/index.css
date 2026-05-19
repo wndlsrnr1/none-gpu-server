@@ -1,0 +1,164 @@
+/* Tailwind is loaded via CDN in index.html, but we can add global overrides here */
+
+:root {
+  --app-page-padding: 1.25rem;
+  --app-content-max: 22.5rem;
+  --app-header-inner-max: var(--app-content-max);
+  --app-list-max: var(--app-content-max);
+  --app-article-max: var(--app-content-max);
+  --app-document-max: var(--app-content-max);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --app-page-padding: 2rem;
+    --app-content-max: 40rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --app-page-padding: 2.5rem;
+    --app-content-max: 48rem;
+  }
+}
+
+@media (min-width: 90rem) {
+  :root {
+    --app-page-padding: 3rem;
+    --app-content-max: 56rem;
+  }
+}
+
+body {
+  background-color: #F2F2F7;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.rotate-y-12 {
+  transform: rotateY(12deg);
+}
+
+/* Advanced 3D Hover Effects */
+.hover-3d {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.hover-3d:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer !important;
+}
+
+.mask-image-gradient {
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-enter {
+  animation: enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scale-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+.shadow-premium {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 5px 15px -8px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-premium-hover:hover {
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1), 0 10px 20px -8px rgba(0, 0, 0, 0.1);
+}
+
+.glass-dark {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #0088FF 0%, #00C2FF 100%);
+}

@@ -1,0 +1,37 @@
+:root {
+  --color-primary: #2b7fff;
+  --color-primary-strong: #1f64e6;
+  --color-primary-soft: #e8f1ff;
+  --color-success: #00a64f;
+  --color-success-soft: #e7f8ef;
+  --color-gradient: linear-gradient(143.96deg, #009dff 6.26%, #5661ff 65.39%);
+  --color-surface: #f8fafc;
+  --color-app: #f2f2f7;
+  --color-card: #ffffff;
+  --color-sidebar: #1f2937;
+  --color-sidebar-border: #344256;
+  --color-text: #121926;
+  --color-muted: #697586;
+  --color-subtle: #9aa4b2;
+  --color-border: #e3e8ef;
+  --color-border-soft: #eef2f6;
+  --color-chart-grid: #d8e2ef;
+  --color-chart-axis: #cbd5e1;
+  --color-chart-cursor: #9aa4b2;
+  --color-danger: #ef4444;
+  --color-danger-soft: #fee2e2;
+  --status-icon-size: 32px;
+  --status-icon-radius: 8px;
+  --status-icon-admin-bg: var(--color-primary-soft);
+  --status-icon-admin-color: var(--color-primary-strong);
+  --status-icon-user-bg: var(--color-card);
+  --status-icon-user-color: var(--color-muted);
+  --status-icon-active-bg: var(--color-success-soft);
+  --status-icon-active-color: var(--color-success);
+  --status-icon-suspended-bg: var(--color-danger-soft);
+  --status-icon-suspended-color: #dc2626;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 8px 24px rgba(18, 25, 38, 0.1);
+  --radius-card: 12px;
+  --radius-control: 10px;
+}

@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: meetings-test
+  
+  # H2 인메모리 데이터베이스 설정 (테스트용)
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  
+  # Redis 설정 (테스트용 - 연결 실패해도 계속 진행)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 1000ms
+      lettuce:
+        pool:
+          max-active: 2
+          max-idle: 2
+          min-idle: 0
+  
+  # Mail 자동 설정 비활성화 (테스트에서는 실제 메일 전송 불필요)
+  mail:
+    host: localhost
+    port: 1025
+    username: 
+    password: 
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+# JWT 설정 (테스트용)
+jwt:
+  secret: test-secret-key-for-testing-only-do-not-use-in-production
+  access-token-lifetime-minutes: 10
+  refresh-token-lifetime-days: 7
+  rotate-refresh-tokens: true
+  blacklist-after-rotation: true
+
+# Actuator 설정 (테스트에서는 최소화)
+management:
+  endpoints:
+    enabled-by-default: false
+  health:
+    mail:
+      enabled: false
+
+# 서버 설정
+server:
+  port: 0  # 랜덤 포트 사용
+
+meetings:
+  websocket:
+    container-factory:
+      enabled: false

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- [DEV-CACHE] 개발 중 캐시 방지 메타 태그 -->
+    <meta
+      http-equiv="Cache-Control"
+      content="no-store, no-cache, must-revalidate"
+    />
+    <link rel="icon" type="image/png" href="/MEFL_LOGO.png" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Meeting Flow - AI Meeting Note</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#007AFF" /* Apple System Blue */,
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+              ios: {
+                bg: "#F2F2F7",
+                card: "#FFFFFF",
+                gray: "#8E8E93",
+              },
+            },
+            fontFamily: {
+              sans: [
+                "Pretendard",
+                "SF Pro Display",
+                "BlinkMacSystemFont",
+                "SF Pro Text",
+                "Segoe UI",
+                "Roboto",
+                "Helvetica",
+                "Arial",
+                "sans-serif",
+              ],
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              enter: "enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              "slide-up": "slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              "spin-slow": "spin 8s linear infinite",
+              "spin-reverse": "spin-reverse 12s linear infinite",
+              ripple: "ripple 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite",
+              shimmer: "shimmer 3s infinite linear",
+              "logo-3d": "logo3d 4s ease-in-out infinite",
+              "roll-infinite": "roll-infinite 0.8s linear infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+              enter: {
+                "0%": {
+                  opacity: "0",
+                  transform: "translateY(20px) scale(0.95)",
+                },
+                "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+              },
+              slideUp: {
+                "0%": { opacity: "0", transform: "translateY(10px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              "spin-reverse": {
+                "0%": { transform: "rotate(0deg)" },
+                "100%": { transform: "rotate(-360deg)" },
+              },
+              ripple: {
+                "0%": { transform: "scale(1)", opacity: "0.6" },
+                "100%": { transform: "scale(2.5)", opacity: "0" },
+              },
+              shimmer: {
+                "0%": { transform: "translate(-100%, -100%) rotate(45deg)" },
+                "100%": { transform: "translate(100%, 100%) rotate(45deg)" },
+              },
+              logo3d: {
+                "0%, 100%": {
+                  transform: "rotateY(-10deg) rotateX(5deg) translateY(0)",
+                },
+                "50%": {
+                  transform: "rotateY(10deg) rotateX(-5deg) translateY(-5px)",
+                },
+              },
+              "roll-infinite": {
+                "0%": { transform: "translateY(0%)" },
+                "100%": {
+                  transform: "translateY(-90.909%)",
+                } /* 10 items out of 11 */,
+              },
+            },
+            boxShadow: {
+              glass: "0 8px 32px 0 rgba(31, 38, 135, 0.07)",
+              ios: "0 2px 10px rgba(0, 0, 0, 0.03)",
+              "ios-lg": "0 10px 40px rgba(0, 0, 0, 0.1)",
+              glow: "0 0 30px rgba(0, 122, 255, 0.6)",
+            },
+          },
+        },
+      };
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+          "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0",
+          "react": "https://esm.sh/react@^19.2.3",
+          "react/": "https://esm.sh/react@^19.2.3/",
+          "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+          "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+          "axios": "https://esm.sh/axios@1.7.9",
+          "vite": "https://esm.sh/vite@^7.3.1",
+          "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+          "@tanstack/react-query": "https://esm.sh/@tanstack/react-query@^5.90.17",
+          "react-router": "https://esm.sh/react-router@^7.12.0",
+          "react-dom": "https://esm.sh/react-dom@^19.2.3",
+          "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+          "jspdf": "https://esm.sh/jspdf@^4.0.0",
+          "docx": "https://esm.sh/docx@^9.5.1",
+          "vite-plugin-pwa": "https://esm.sh/vite-plugin-pwa@^1.2.0",
+          "path": "https://esm.sh/path@^0.12.7"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/index.css" />
+
+<!--    favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

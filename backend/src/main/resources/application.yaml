@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: meetings
+  
+  # Multipart file upload configuration
+  servlet:
+    multipart:
+      max-file-size: 3GB
+      max-request-size: 4GB
+
+# Application configuration
+app:
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:9200}
+  backend:
+    url: ${BACKEND_URL:http://localhost:8080}
+  file-upload:
+    max-logo-file-size: 10485760
+
+external-stt:
+  token:
+    secret: ${EXTERNAL_STT_TOKEN_SECRET:external-stt-token-secret-change-this-in-production-32-bytes}
+    realtime-ttl-minutes: ${EXTERNAL_STT_REALTIME_TTL_MINUTES:10}
+    async-ttl-minutes: ${EXTERNAL_STT_ASYNC_TTL_MINUTES:15}
+  introspection:
+    secret: ${EXTERNAL_STT_INTROSPECTION_SECRET:external-stt-introspection-secret-change-this}
+  dev-bypass:
+    enabled: ${DEV_STT_BYPASS_ENABLED:false}
+    marker: ${DEV_STT_BYPASS_MARKER:dev-stt-marker-example}
+
+# SpringDoc OpenAPI 설정
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui/index.html
+    enabled: true
+    try-it-out-enabled: true
+    operations-sorter: method
+    tags-sorter: alpha

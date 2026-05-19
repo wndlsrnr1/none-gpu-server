@@ -1,0 +1,73 @@
+
+import { CreditPackage, Transaction } from './types';
+
+export const CREDIT_PACKAGES: CreditPackage[] = [
+  {
+    id: 'starter',
+    hours: 5,
+    price: 0,
+    label: '스타터 패키지',
+    desc: '5시간 이용권',
+    priceLabel: '기본 무료 이용',
+    productAmountMinutes: 300,
+    successMessage: '',
+    isPurchasable: false,
+    resourceType: 'CREDIT',
+  },
+  {
+    id: 'standard',
+    hours: 20,
+    price: 29800,
+    label: '스탠다드 패키지',
+    desc: '20시간 이용권',
+    priceLabel: '29,800원',
+    productAmountMinutes: 1200,
+    successMessage: '20시간 충전이 완료되었습니다.',
+    isPurchasable: true,
+    resourceType: 'CREDIT',
+  },
+  {
+    id: 'enterprise',
+    hours: 100,
+    price: 119000,
+    label: '엔터프라이즈 패키지',
+    desc: '100시간 이용권',
+    priceLabel: '119,000원',
+    productAmountMinutes: 6000,
+    successMessage: '100시간 충전이 완료되었습니다.',
+    isPurchasable: true,
+    resourceType: 'CREDIT',
+  },
+  {
+    id: 'standard-subscription',
+    hours: 25,
+    price: 29800,
+    label: '스탠다드 정기구독형',
+    desc: '월 25시간 + 추가 시간당 990원',
+    priceLabel: '월 29,800원',
+    productAmountMinutes: 1500,
+    successMessage: '월 25시간 충전이 완료되었습니다.',
+    isPurchasable: true,
+    resourceType: 'CREDIT',
+  },
+  {
+    id: 'enterprise-subscription',
+    hours: 120,
+    price: 119000,
+    label: '엔터프라이즈 정기구독형',
+    desc: '월 120시간 + 추가 시간당 800원',
+    priceLabel: '월 119,000원',
+    productAmountMinutes: 7200,
+    successMessage: '월 120시간 충전이 완료되었습니다.',
+    isPurchasable: true,
+    resourceType: 'CREDIT',
+  },
+];
+
+export const MOCK_TRANSACTIONS: Transaction[] = [
+  { id: 't1', createdAt: '2026-01-13T09:00:00Z', description: '데이터보관 활성화 (1년)', amount: 99000, price: 99000, transactionType: 'PURCHASE', resourceType: 'STORAGE' },
+  { id: 't2', createdAt: '2026-01-13T09:00:00Z', description: '5시간 크레딧 충전', amount: 12500, price: 12500, transactionType: 'PURCHASE', resourceType: 'CREDIT' },
+  { id: 't3', createdAt: '2026-01-12T09:00:00Z', description: '10시간 크레딧 충전', amount: 19800, price: 19800, transactionType: 'PURCHASE', resourceType: 'CREDIT' },
+  { id: 't4', createdAt: '2026-01-10T09:00:00Z', description: '1시간 크레딧 충전', amount: 2500, price: 2500, transactionType: 'PURCHASE', resourceType: 'CREDIT' },
+  { id: 't5', createdAt: '2026-01-05T09:00:00Z', description: '5시간 크레딧 충전', amount: 12500, price: 12500, transactionType: 'PURCHASE', resourceType: 'CREDIT' },
+];

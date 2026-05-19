@@ -1,0 +1,58 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!.env.local.example
+
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+target/
+backend/bin/
+.gradle/
+**/.gradle/
+*.tsbuildinfo
+
+# Runtime data
+database/mysql/
+db/
+volumes/
+backend/volumes/
+backend/storage/
+logs/
+backend/logs/
+secrets/
+*.log
+test-results/
+**/test-results/
+
+# IDE and OS
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local agent/editor artifacts
+.agent/
+.agents/
+.codex/
+.cursor/
+.opencode/
+.playwright-mcp/
+reports/
+_backups/
