@@ -1,0 +1,12 @@
+flowchart LR
+    user["User Browser\nReact SPA"] --> nginx["NGINX\n/ /admin /api /ws /media"]
+    admin["Admin Browser\nAdmin React SPA"] --> nginx
+    nginx --> api["Spring API\nAPP_MODE=api"]
+    nginx --> media["uploaded_media volume"]
+    api --> mysql[("MySQL")]
+    api --> redis[("Redis")]
+    scheduler["Spring Scheduler\nAPP_MODE=scheduler"] --> mysql
+    scheduler --> stt["STT Provider\nsubmit/poll"]
+    scheduler --> ai["AI Provider\nGemini/Ollama-compatible"]
+    scheduler --> docs["Document Renderer\nPDF/DOCX/HWP/TXT"]
+    worker["Spring Worker\nAPP_MODE=worker"] --> mysql
