@@ -141,20 +141,20 @@ flowchart TB
 
 ```text
 meeting/
-  docker-compose.example.yml       # MySQL, Redis, API, worker, scheduler, frontend, admin, nginx
-  nginx/conf.d/default.conf         # /, /admin, /api, /ws, /media routing
-  backend/                          # Spring Boot API/worker/scheduler
-  react/                            # 사용자 React SPA
-  admin-react/                      # 관리자 React SPA
-  docs/                             # 기존 아키텍처/배포 문서
+  docker-compose.example.yml       # MySQL, Redis, API, worker, scheduler, frontend, admin, nginx 설정
+  nginx/conf.d/default.conf         # /, /admin, /api, /ws, /media에 대한 routing 설정
+  backend/                          # Spring Boot 애플리케이션의 API, worker, scheduler 소스 코드
+  react/                            # 사용자를 위한 React SPA 소스 코드
+  admin-react/                      # 관리자를 위한 React SPA 소스 코드
+  docs/                             # 아키텍처 및 배포에 관한 문서 모음
 ```
 
 ## 6. 구조를 읽는 순서
 
-1. `docker-compose.example.yml`에서 서비스 단위와 실행 모드를 먼저 봅니다.
-2. `nginx/conf.d/default.conf`에서 외부 요청이 어디로 라우팅되는지 봅니다.
-3. `backend/src/main/java/meetings/minutes/controller/MinutesAsyncController.java`에서 사용자 요청 진입점을 봅니다.
-4. `backend/src/main/java/meetings/minutes/service/MinutesAsyncPipelineServiceImpl.java`에서 STT → AI → 저장 흐름을 봅니다.
-5. `backend/src/main/java/meetings/minutes/scheduler/MinutesAsyncPollingScheduler.java`에서 장시간 작업 polling 구조를 봅니다.
-6. `react/hooks/useMeetingProcess.ts`와 `react/pages/meeting/GeneratingPage.tsx`에서 프론트가 jobId를 받아 polling하는 방식을 봅니다.
-7. `admin-react/api/modules/admin.ts`와 관리자 pages에서 운영 콘솔 기능을 봅니다.
+1. `docker-compose.example.yml` 파일에서 전체 서비스의 구성 단위와 각 서비스의 실행 모드를 먼저 확인합니다.
+2. `nginx/conf.d/default.conf` 파일에서 외부에서 들어오는 요청이 각각 어떤 서비스로 라우팅되는지 확인합니다.
+3. `backend/src/main/java/meetings/minutes/controller/MinutesAsyncController.java`에서 사용자의 API 요청이 처음으로 처리되는 진입점을 확인합니다.
+4. `backend/src/main/java/meetings/minutes/service/MinutesAsyncPipelineServiceImpl.java`에서 STT 변환 후 AI 회의록 생성으로 이어지는 파이프라인과 저장 흐름을 확인합니다.
+5. `backend/src/main/java/meetings/minutes/scheduler/MinutesAsyncPollingScheduler.java`에서 처리 시간이 긴 작업을 추적하기 위한 주기적인 polling 구조를 확인합니다.
+6. `react/hooks/useMeetingProcess.ts` 파일과 `react/pages/meeting/GeneratingPage.tsx`에서 프론트엔드가 발급받은 `jobId`를 이용해 작업 진행 상태를 어떻게 polling하는지 확인합니다.
+7. `admin-react/api/modules/admin.ts` 파일과 관리자용 페이지(`pages`) 코드에서 운영 콘솔의 실제 기능 구현을 확인합니다.

@@ -1,29 +1,33 @@
 # Meeting Flow Backend
 
-Spring Boot 기반 회의록 자동화 API 서버입니다. 인증, 회의 세션, STT 연동, AI 회의록 생성, 문서 생성, 크레딧/주문, 관리자 API를 담당합니다.
+이 프로젝트는 Spring Boot를 기반으로 구축된 회의록 자동화 플랫폼의 핵심 API 서버입니다. 사용자 인증부터 회의 세션 관리, 외부 STT 연동, AI 기반 회의록 생성, 다국어 문서 생성(PDF, DOCX 등), 크레딧 및 주문 처리, 그리고 관리자 전용 API까지 서비스 운영에 필요한 백엔드 전반을 담당하고 있습니다.
 
 ## 기술 스택
 
 - Java 17
 - Spring Boot 3
 - Gradle
-- JPA/Hibernate
+- JPA / Hibernate
 - Flyway
 - MySQL
 - Redis
 
 ## 실행 모드
 
-- `APP_MODE=api`: REST API와 WebSocket 요청 처리
-- `APP_MODE=worker`: STT/AI 회의록 비동기 작업 처리
-- `APP_MODE=scheduler`: 주기 작업 처리
-- `APP_MODE=migrate`: 마이그레이션 실행
+이 애플리케이션은 서버 구동 시 주입하는 환경 변수에 따라 각기 다른 역할을 수행합니다.
+
+- `APP_MODE=api`: 일반적인 REST API 요청과 실시간 통신을 위한 WebSocket 요청만을 전담하여 처리합니다.
+- `APP_MODE=worker`: 처리 시간이 긴 STT 및 AI 회의록 생성 등의 비동기 백그라운드 작업을 전담합니다.
+- `APP_MODE=scheduler`: 정해진 시간에 맞춰 실행되어야 하는 주기적인 백그라운드 작업(예: 폴링, 만료 처리 등)을 담당합니다.
+- `APP_MODE=migrate`: 애플리케이션이 구동되기 전 데이터베이스 스키마 마이그레이션을 단독으로 실행하기 위한 모드입니다.
 
 ## 환경 변수
 
-`backend/.env.example`을 참고해 실제 값은 저장소 밖에서 주입합니다.
+애플리케이션 구동에 필요한 구성은 `backend/.env.example` 파일을 참고해 주시기 바랍니다. 보안을 위해 실제 운영 환경에서 사용되는 민감한 비밀값(secret)들은 Git 저장소에 포함시키지 않고 서버 인프라 또는 실행 환경에서 별도로 주입해야 합니다.
 
 ## 검증
+
+아래 명령어를 통해 백엔드 로직에 대한 단위 및 통합 테스트를 실행하여 정상 작동 여부를 검증할 수 있습니다.
 
 ```bash
 ./gradlew test
